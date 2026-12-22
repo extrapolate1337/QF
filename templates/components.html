@@ -1,0 +1,63 @@
+
+{% macro form_alert(message) %}
+    <div class="alert-success">
+        <strong>Ответ записан!</strong> {{ message }}
+    </div>
+{% endmacro %}
+
+{% macro form_header(title, description, has_required=True) %}
+    <div class="card header-card">
+        <h1>{{ title }}</h1>
+        <p>
+            {{ description }}
+            {% if has_required %}
+                <br><span class="required-star">* Обязательный вопрос</span>
+            {% endif %}
+        </p>
+    </div>
+{% endmacro %}
+
+
+{% macro text_field(label, name, placeholder="Мой ответ", required=True) %}
+    <div class="card">
+        <label class="question-title">
+            {{ label }}{% if required %}<span class="required-star">*</span>{% endif %}
+        </label>
+        <input type="text" name="{{ name }}" placeholder="{{ placeholder }}" {% if required %}required{% endif %}>
+    </div>
+{% endmacro %}
+
+
+{% macro radio_group(label, name, options, required=True) %}
+    <div class="card">
+        <span class="question-title">
+            {{ label }}{% if required %}<span class="required-star">*</span>{% endif %}
+        </span>
+        {% for option in options %}
+            <label class="option-label">
+                {# loop.first ставит required только на первую кнопку, как в твоем исходнике #}
+                <input type="radio" name="{{ name }}" value="{{ option }}" {% if required and loop.first %}required{% endif %}> {{ option }}
+            </label>
+        {% endfor %}
+    </div>
+{% endmacro %}
+
+
+{% macro file_upload(label, name="file", required=True) %}
+    <div class="card">
+        <label class="question-title">
+            {{ label }}{% if required %}<span class="required-star">*</span>{% endif %}
+        </label>
+        <div class="file-upload-box">
+            <input type="file" name="{{ name }}" {% if required %}required{% endif %}>
+        </div>
+    </div>
+{% endmacro %}
+
+
+{% macro form_actions(submit_text="Отправить", reset_text="Очистить форму") %}
+    <div class="actions">
+        <button type="submit" class="btn-submit">{{ submit_text }}</button>
+        <button type="reset" class="btn-clear">{{ reset_text }}</button>
+    </div>
+{% endmacro %}
