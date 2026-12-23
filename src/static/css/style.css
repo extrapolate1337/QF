@@ -161,3 +161,14 @@ input[type="file"] {
     margin-bottom: 12px;
     font-size: 14px;
 }
+
+
+.alert-error {
+    background-color: #fce8e6;
+    border: 1px solid #f6aea9;
+    color: #c5221f;
+    padding: 16px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    font-size: 14px;
+}

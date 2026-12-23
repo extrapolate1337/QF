@@ -1,13 +1,19 @@
-
-{% macro form_alert(message) %}
-    <div class="alert-success">
-        <strong>Ответ записан!</strong> {{ message }}
-    </div>
+{% macro form_alert(message, is_error=False) %}
+    {% if is_error %}
+        <div class="alert-error">
+            <strong>Ошибка!</strong> {{ message }}
+        </div>
+    {% else %}
+        <div class="alert-success">
+            <strong>Ответ записан!</strong> {{ message }}
+        </div>
+    {% endif %}
 {% endmacro %}
 
-{% macro form_header(title, description, has_required=True) %}
+
+{% macro form_header(text, description, has_required=True) %}
     <div class="card header-card">
-        <h1>{{ title }}</h1>
+        <h1>{{ text }}</h1>
         <p>
             {{ description }}
             {% if has_required %}
@@ -18,20 +24,20 @@
 {% endmacro %}
 
 
-{% macro text_field(label, name, placeholder="Мой ответ", required=True) %}
+{% macro text_field(text, name, placeholder="Мой ответ", required=True) %}
     <div class="card">
         <label class="question-title">
-            {{ label }}{% if required %}<span class="required-star">*</span>{% endif %}
+            {{ text }}{% if required %}<span class="required-star">*</span>{% endif %}
         </label>
         <input type="text" name="{{ name }}" placeholder="{{ placeholder }}" {% if required %}required{% endif %}>
     </div>
 {% endmacro %}
 
 
-{% macro radio_group(label, name, options, required=True) %}
+{% macro radio_group(text, name, options, required=True) %}
     <div class="card">
         <span class="question-title">
-            {{ label }}{% if required %}<span class="required-star">*</span>{% endif %}
+            {{ text }}{% if required %}<span class="required-star">*</span>{% endif %}
         </span>
         {% for option in options %}
             <label class="option-label">
@@ -43,13 +49,23 @@
 {% endmacro %}
 
 
-{% macro file_upload(label, name="file", required=True) %}
+{% macro file_upload(text, name="file", accept="", max_mb=30, required=True) %}
     <div class="card">
         <label class="question-title">
-            {{ label }}{% if required %}<span class="required-star">*</span>{% endif %}
+            {{ text }}{% if required %}<span class="required-star">*</span>{% endif %}
         </label>
         <div class="file-upload-box">
-            <input type="file" name="{{ name }}" {% if required %}required{% endif %}>
+            <input type="file"
+                   name="{{ name }}"
+                   {% if accept %} accept="{{ accept }}"{% endif %}
+                   data-max-mb="{{ max_mb }}"
+                   {% if required %} required{% endif %}
+                   onchange="checkFileSize(this)">
+
+            <input type="hidden" name="{{ name }}_max" value="{{ max_mb }}">
+            <small class="file-hint" style="display:block; color:#666; margin-top:5px;">
+                Максимум {{ max_mb }} МБ
+            </small>
         </div>
     </div>
 {% endmacro %}

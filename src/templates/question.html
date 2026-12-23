@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Анкета</title>
+        <link href="https://googleapis.com" rel="stylesheet" />
+        <link rel="stylesheet" href="../static/css/style.css" />
+    </head>
+    <body>
+        {% from "components.html" import form_alert, form_header,
+        text_field, radio_group, file_upload, form_actions %}
+
+        <div class="form-container">
+            {% if result %}
+                {{ form_alert(result, is_error=error) }}
+            {% endif %}
+
+            {{ form_header("Анкета", "Краткое описание формы или инструкция по заполнению.") }}
+
+            <form action="/upload" method="post" enctype="multipart/form-data">
+                {{ radio_group(text="Группа", name="category", options=["31ИС", "32ИС", "33ИС", "34ИС", "41ИС", "43ИС"])}}
+                {{ text_field(text="ФИО", name="username") }}
+                {{ file_upload(text="Первый модуль. PDF-файл с диаграммой", name="module1", max_mb=20, required=False) }}
+                {{ file_upload(text="Второй модуль. Скрипт БД", name="module2", max_mb=20, required=False) }}
+                {{ file_upload(text="Второй модуль. Запросы в формате резервной копии", name="module2.2", max_mb=20, required=False) }}
+                {{ file_upload(text="Четвёртый модуль. Архив с решением", name="module4", max_mb=20, required=False) }}
+                {{ file_upload(text="Пятый модуль. Архив с решением", name="module5", max_mb=20, required=False) }}
+                {{ file_upload(text="Шестой модуль. Документ в формате PDF", name="module6", max_mb=20, required=False) }}
+
+                {{ form_actions() }}
+            </form>
+        </div>
+    </body>
+</html>
