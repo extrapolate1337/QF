@@ -49,7 +49,6 @@ async def upload(request: Request):
     await run_in_threadpool(dir.mkdir, parents=True, exist_ok=True)
 
     files: list[tuple[str, UploadFile, int]] = []
-    print(form.items())
     for key, value in form.items():
         if key.endswith("_max"):
             continue
